@@ -1,4 +1,4 @@
-fullnameOverride: zipkin-server
+fullnameOverride: zipkin
 
 image:
   repository: registry.hub.docker.com/openzipkin
