@@ -3,6 +3,10 @@ server:
 
 spring.web.error.include-message: always
 
+spring.application.name: product
+
+management.endpoint.health.group.readiness.include: readinessState, rabbit, mongo
+
 spring.mongodb:
   host: localhost
   port: 27017
@@ -36,25 +40,39 @@ logging:
     org.springframework.data.mongodb.core.ReactiveMongoTemplate: DEBUG
 
 ---
+
 spring.config.activate.on-profile: docker
-
-server.port: 8080
-
+server.port: 80
 spring.mongodb.host: mongodb
 
 ---
-spring.config.activate.on-profile: streaming_partitioned
 
+spring.config.activate.on-profile: streaming_partitioned
 spring.cloud.stream.bindings.messageProcessor-in-0.consumer:
   partitioned: true
   instanceCount: 2
 
 ---
-spring.config.activate.on-profile: streaming_instance_0
 
+spring.config.activate.on-profile: streaming_instance_0
 spring.cloud.stream.bindings.messageProcessor-in-0.consumer.instanceIndex: 0
 
 ---
-spring.config.activate.on-profile: streaming_instance_1
 
+spring.config.activate.on-profile: streaming_instance_1
 spring.cloud.stream.bindings.messageProcessor-in-0.consumer.instanceIndex: 1
+
+---
+spring.config.activate.on-profile: kafka
+management.endpoint.health.group.readiness.include: readinessState, mongo
+
+---
+
+spring.config.activate.on-profile: prod
+spring.mongodb.host: 172.17.0.1
+
+logging:
+  level:
+    root: WARN
+    se.magnus: WARN
+    org.springframework.data.mongodb.core.MongoTemplate: WARN
