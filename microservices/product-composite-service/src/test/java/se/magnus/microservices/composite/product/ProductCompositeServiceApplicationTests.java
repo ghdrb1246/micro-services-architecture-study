@@ -9,7 +9,6 @@ import static org.springframework.http.HttpStatus.UNPROCESSABLE_CONTENT;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.http.HttpStatus.OK;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
-import static reactor.core.publisher.Mono.just;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,9 +20,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-import se.magnus.api.composite.product.ProductAggregate;
-import se.magnus.api.composite.product.RecommendationSummary;
-import se.magnus.api.composite.product.ReviewSummary;
 import se.magnus.api.core.product.Product;
 import se.magnus.api.core.recommendation.Recommendation;
 import se.magnus.api.core.review.Review;
@@ -38,7 +34,6 @@ import se.magnus.microservices.composite.product.services.ProductCompositeIntegr
 		properties = {
 				"spring.security.oauth2.resourceserver.jwt.issuer-uri=",
 				"spring.main.allow-bean-definition-overriding=true",
-				"eureka.client.enabled=false",
 				"spring.cloud.config.enabled=false"})
 class ProductCompositeServiceApplicationTests {
 	private static final int PRODUCT_ID_OK = 1;

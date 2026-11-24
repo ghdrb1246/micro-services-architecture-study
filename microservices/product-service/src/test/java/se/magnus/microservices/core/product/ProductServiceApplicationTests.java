@@ -24,7 +24,6 @@ import java.util.function.Consumer;
 
 @AutoConfigureWebTestClient
 @SpringBootTest(webEnvironment = RANDOM_PORT, properties = {
-		"eureka.client.enabled=false",
 		"spring.cloud.config.enabled=false"})
 class ProductServiceApplicationTests extends MongoDbTestBase {
     @Autowired
